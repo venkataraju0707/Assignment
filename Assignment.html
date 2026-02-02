@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum | Hero Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-color: #f9f9f9;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation Bar */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+        
+        .nav-menu a:hover {
+            color: #e91e63;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            margin-top: 80px;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, #fff9c4, #f8bbd0);
+        }
+        
+        /* Text Content Area */
+        .text-content {
+            flex: 1;
+            padding: 60px 40px;
+            color: #333;
+        }
+        
+        .text-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .text-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #444;
+            max-width: 90%;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+        
+        /* Image Area */
+        .image-content {
+            flex: 1;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .image-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Page 2 Section */
+        .page2 {
+            padding: 80px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .page2-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .page2 h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .page2 p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .text-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .image-content {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Navigation for mobile */
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 80%;
+                max-width: 300px;
+                text-align: center;
+                padding: 30px 0;
+                border-radius: 0 0 0 10px;
+                box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                padding: 15px 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            /* Hero section for mobile - switch to column */
+            .hero-container {
+                flex-direction: column;
+                margin: 20px 0;
+            }
+            
+            .text-content {
+                padding: 40px 30px;
+                order: 1;
+            }
+            
+            .text-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .text-content p {
+                max-width: 100%;
+                font-size: 1rem;
+            }
+            
+            .image-content {
+                order: 2;
+                height: 400px;
+                width: 100%;
+            }
+            
+            .page2 h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-content h1 {
+                font-size: 2rem;
+            }
+            
+            .text-content {
+                padding: 30px 20px;
+            }
+            
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.9rem;
+            }
+            
+            .image-content {
+                height: 300px;
+            }
+        }
+        
+        /* For zoom functionality */
+        html {
+            font-size: 16px;
+        }
+        
+        @media screen and (min-width: 1600px) {
+            html {
+                font-size: 18px;
+            }
+        }
+        
+        @media screen and (max-width: 320px) {
+            html {
+                font-size: 14px;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+        
+        /* Utility Classes */
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #333;
+        }
+        
+        .highlight {
+            color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">LOREM IPSUM</a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="text-content">
+                    <h1>LOREM IPSUM</h1>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat pretium. Sed pulvinar, massa ac porta viverra.</p>
+                    <a href="#" class="btn">Click Me</a>
+                </div>
+                
+                <div class="image-content">
+                    <!-- Using a placeholder burger image that matches the design -->
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=999&q=80" alt="Delicious burger">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2 Content -->
+    <section class="page2">
+        <div class="container">
+            <div class="page2-content">
+                <h2>LOREM IPSUM SET ADEMIR</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros.</p>
+                <a href="#" class="btn">Click</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Lorem Ipsum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile navigation menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Change hamburger icon
+            const icon = hamburger.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>
